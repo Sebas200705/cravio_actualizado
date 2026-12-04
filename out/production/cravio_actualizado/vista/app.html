@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cravio</title>
+<style>
+:root{--primario:#1e3a5f;--primario2:#142b46;--suave:#e8eff7;--suave2:#f4f7fb;--fondo:#f1f5f9;--texto:#1f2933;--gris:#6b7785;--verde:#1e8e4e;--rojo:#c0392b;--borde:#d9e2ec}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--texto);min-height:100vh}
+h2{margin:8px 0 14px;color:var(--primario)}
+h3{margin:0 0 10px}
+h4{margin:14px 0 8px}
+.oculto{display:none!important}
+
+header{background:var(--primario);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:20;box-shadow:0 2px 6px #0003}
+.marca{flex:1;font-weight:bold;font-size:18px;display:flex;align-items:center;gap:8px}
+.logo{background:#fff;color:var(--primario);border-radius:8px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold}
+.usuario{display:flex;align-items:center;gap:8px;color:#fff}
+.usuario .datos{display:flex;flex-direction:column;line-height:1.15}
+.usuario small{opacity:.9}
+.campana{background:none;border:0;font-size:20px;position:relative;cursor:pointer;color:#fff;padding:2px 6px}
+.libro{background:none;border:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.1;padding:2px 6px;font-size:10px}
+.libro .ico{font-size:20px}
+.libro:hover{background:#ffffff22;border-radius:8px}
+.badge{position:absolute;top:-6px;right:-4px;background:#fff;color:var(--rojo);border-radius:10px;font-size:11px;font-weight:bold;padding:1px 6px}
+.avatar{display:block;color:var(--primario)}
+header .avatar{color:#fff}
+
+main{max-width:1000px;margin:0 auto;padding:16px}
+
+.tarjeta{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px #0002;margin-bottom:14px}
+label{display:block;font-size:14px;color:#555;margin-bottom:10px;flex:1;min-width:130px}
+input,select{display:block;width:100%;padding:9px 10px;margin-top:4px;border:1px solid #ccc;border-radius:8px;font-size:15px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--primario);border-color:var(--primario)}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.btn{background:var(--primario);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--primario2)}
+.btn.peq{padding:6px 12px;font-size:13px}
+.btn.grande{width:100%;padding:12px;font-size:16px;margin-top:6px}
+.btn.claro{background:#fff;color:var(--primario)}
+.btn.borde{background:#fff;color:var(--primario);border:1px solid var(--primario)}
+.btn.gris{background:#999}
+header .btn.claro:hover{background:#dde8f4}
+
+.login{max-width:400px;margin:20px auto}
+.centro{text-align:center}
+.centro form{text-align:left}
+.avatar-grande{display:flex;justify-content:center;margin-bottom:6px}
+.pestanas{display:flex;gap:6px;margin:10px 0 14px}
+.pestanas button{flex:1;padding:9px;border:1px solid var(--primario);background:#fff;color:var(--primario);border-radius:8px;cursor:pointer;font-size:15px}
+.pestanas button.act{background:var(--primario);color:#fff}
+.tipos{display:flex;gap:8px;margin-bottom:8px}
+.tipo{flex:1;border:1px solid #ccc;border-radius:8px;padding:10px;display:flex;align-items:center;gap:6px;cursor:pointer;margin:0;color:#333}
+.tipo input{width:auto;margin:0}
+.pista{font-size:13px;color:var(--gris);margin:14px 0 0}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.tabs button{border:0;background:#fff;color:var(--primario);padding:10px 16px;border-radius:20px;cursor:pointer;font-size:15px;white-space:nowrap;box-shadow:0 1px 4px #0002;position:relative}
+.tabs button.act{background:var(--primario);color:#fff}
+.tabs .n{background:var(--rojo);color:#fff;border-radius:10px;font-size:11px;padding:1px 6px;margin-left:5px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.prod{text-align:center;margin:0}
+.foto-form{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.foto-form label{margin:0;max-width:320px}
+.miniatura{width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--suave);flex:none;display:flex;align-items:center;justify-content:center;color:var(--primario);font-size:28px;font-weight:bold}
+.miniatura img,.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.miniatura.peq{width:40px;height:40px;font-size:18px;border-radius:8px}
+.pago{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.pago label{flex:1;min-width:160px;margin:0;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--texto);background:#fff}
+.pago label:has(input:checked){border-color:var(--primario);background:var(--suave);box-shadow:0 0 0 2px var(--primario)}
+.pago input{width:auto;margin:0}
+.pago small{display:block;color:var(--gris)}
+.tachado{color:var(--gris);font-weight:normal;font-size:14px;text-decoration:line-through}
+.oferta{background:var(--rojo);color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;margin-left:4px;vertical-align:middle}
+.cat{color:var(--gris);font-size:13px;margin:-4px 0 6px}
+.ahorro{background:#e2f5ea;color:var(--verde);border-radius:8px;padding:8px 12px;margin-top:10px;text-align:center;font-weight:bold}
+.prod .foto{aspect-ratio:4/3;overflow:hidden;background:var(--suave);border-radius:10px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;color:var(--primario);font-size:54px;font-weight:bold}
+.prod h3{font-size:17px}
+.precio{color:var(--primario);font-weight:bold;font-size:18px;margin-bottom:8px}
+.prod.agotado{opacity:.65}
+.cant{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:10px}
+.cant button{width:32px;height:32px;border-radius:50%;border:1px solid var(--primario);background:#fff;color:var(--primario);font-size:18px;cursor:pointer}
+.cant span{min-width:24px;font-weight:bold}
+.etiqueta{display:inline-block;border-radius:12px;padding:3px 10px;font-size:12px;font-weight:bold}
+.etiqueta.roja{background:#fde8e6;color:var(--rojo)}
+.etiqueta.verde{background:#e2f5ea;color:var(--verde)}
+
+.tabla-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--primario);color:#fff;text-align:left;padding:8px;font-size:14px}
+td{padding:8px;border-bottom:1px solid var(--borde);font-size:14px;vertical-align:middle}
+td input{margin:0;padding:6px 8px;font-size:14px;min-width:80px}
+.der{text-align:right}
+.total{font-size:20px;font-weight:bold;text-align:right;margin-top:12px}
+.verde{color:var(--verde)}
+.rojo{color:var(--rojo)}
+.vacio{text-align:center;color:var(--gris);padding:28px 10px}
+
+.alerta{background:#fde8e6;border:1px solid #f0b4ae;color:#8a2a20;border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.alerta ul{margin:6px 0 10px;padding-left:20px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{background:var(--suave);border-radius:16px;padding:5px 6px 5px 12px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip button{border:0;background:var(--primario);color:#fff;border-radius:50%;width:20px;height:20px;cursor:pointer;line-height:1}
+
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.cifra{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px #0002}
+.cifra small{color:var(--gris)}
+.cifra b{display:block;font-size:22px;margin-top:4px}
+.cifra.grande{grid-column:1/-1;text-align:center;border:2px solid var(--primario)}
+.cifra.grande b{font-size:30px}
+
+.modal{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;z-index:50}
+.modal .caja{background:#fff;border-radius:12px;padding:22px;width:100%;max-width:520px;margin:auto}
+.modal .caja.ancha{max-width:680px}
+
+.ayuda h2{margin-top:0}
+.ayuda-intro{color:#555;margin:0 0 14px}
+.tema{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--suave2);border:1px solid var(--borde);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;color:var(--texto)}
+.tema:hover{border-color:var(--primario);background:var(--suave)}
+.tema .ico{font-size:26px}
+.tema small{display:block;color:var(--gris);margin-top:2px}
+.tema .flecha{margin-left:auto;color:var(--primario);font-size:20px}
+.ayuda-cuerpo{line-height:1.6}
+.ayuda-cuerpo h4{color:var(--primario);margin:16px 0 6px}
+.ayuda-cuerpo ol,.ayuda-cuerpo ul{padding-left:22px;margin:6px 0}
+.ayuda-cuerpo li{margin-bottom:5px}
+.consejo{background:#e8f4fd;border-left:4px solid #2e86c1;border-radius:6px;padding:10px 12px;margin:12px 0;font-size:14px}
+.cuidado{background:#fff4d6;border-left:4px solid #e0a100;border-radius:6px;padding:10px 12px;margin:12px 0;font-size:14px}
+.formula{background:var(--suave);border-radius:8px;padding:10px 12px;margin:8px 0;font-weight:bold}
+.ejemplo{background:#f6f6f6;border-radius:8px;padding:6px 12px;margin:8px 0}
+.ejemplo table{margin:6px 0}
+.ejemplo td{border-bottom:1px dashed #ddd}
+.alerta-ayuda{background:#fde8e6;border:1px solid #f0b4ae;color:#8a2a20;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.alerta-ayuda ul{margin:6px 0 10px;padding-left:20px}
+.cravios-cab{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cravios-cab h2{margin:0}
+.cravios-av{width:38px;height:38px;border-radius:50%;background:var(--primario);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;flex:none}
+.chat{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.burbuja{max-width:88%;padding:10px 14px;border-radius:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word;font-size:15px}
+.burbuja.cravios{background:var(--suave);color:var(--texto);border-bottom-left-radius:4px;align-self:flex-start}
+.burbuja.yo{background:var(--primario);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.opcion{background:#fff;border:1px solid var(--primario);color:var(--primario);border-radius:12px;padding:16px 12px;cursor:pointer;font-size:16px;font-weight:bold;text-align:center}
+.opcion small{display:block;font-weight:normal;color:var(--gris);margin-top:4px;font-size:13px}
+.opcion:hover{background:var(--primario);color:#fff}
+.opcion:hover small{color:#dde8f4}
+.familia{margin:16px 0 6px;color:var(--primario);font-size:16px}
+.variantes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.variante{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;font-size:14px;color:var(--texto)}
+.variante b{display:block;color:var(--primario);margin-bottom:2px}
+.variante small{color:var(--gris)}
+.variante:hover{border-color:var(--primario);background:var(--suave2)}
+.receta-datos{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.dato{background:var(--suave);border-radius:12px;padding:4px 12px;font-size:13px;color:var(--primario);font-weight:bold}
+.porciones{display:flex;align-items:center;gap:10px;margin:10px 0}
+.porciones button{width:30px;height:30px;border-radius:50%;border:1px solid var(--primario);background:#fff;color:var(--primario);font-size:18px;cursor:pointer}
+.receta-cols{display:grid;grid-template-columns:1fr 1.4fr;gap:18px}
+.receta-cols ul,.receta-cols ol{margin:6px 0;padding-left:20px;line-height:1.6}
+.chat-caja{border:1px solid var(--borde);border-radius:12px;padding:10px;margin-top:14px;background:#fff}
+.chat-msgs{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.chat-rapido{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.chat-rapido button{background:var(--suave);border:0;color:var(--primario);border-radius:14px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chat-form{display:flex;gap:8px}
+.chat-form input{margin:0;flex:1}
+@media(max-width:640px){.receta-cols{grid-template-columns:1fr}}
+@media(max-width:480px){header{gap:8px;padding:10px}.usuario .datos small{display:none}}
+.modal .acciones{display:flex;gap:8px;margin-top:16px}
+.modal .acciones .btn{flex:1}
+.factura h2{text-align:center;margin-top:0}
+
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 18px;border-radius:10px;z-index:100;max-width:90%;display:none;text-align:center}
+#toast.error{background:var(--rojo)}
+#toast.ok{background:var(--verde)}
+
+@media(max-width:560px){
+  .usuario small{display:none}
+  .marca .txt{display:none}
+  main{padding:12px}
+}
+@media print{
+  body *{visibility:hidden}
+  #factura,#factura *{visibility:visible}
+  #factura{position:absolute;left:0;top:0;width:100%}
+  .modal{background:#fff}
+}
+</style>
+</head>
+<body>
+<header id="cabecera"></header>
+<main id="app"></main>
+<div id="modal" class="modal oculto" onclick="if(event.target===this)cerrarModal()"><div class="caja" id="modal-contenido"></div></div>
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt0 = new Intl.NumberFormat('es-CO', {style:'currency', currency:'COP', maximumFractionDigits:0});
+const fmt2 = new Intl.NumberFormat('es-CO', {style:'currency', currency:'COP', maximumFractionDigits:2});
+const money = n => fmt0.format(n);
+const money2 = n => fmt2.format(n);
+const inicial = n => esc((n || '?').charAt(0).toUpperCase());
+const fotoImg = p => p.foto ? `<img src="${p.foto}" alt="${esc(p.nombre)}">` : inicial(p.nombre);
+
+function leerImagen(archivo){
+  return new Promise((ok, mal) => {
+    if (!archivo || !archivo.type.startsWith('image/')) return mal(new Error('Elige un archivo de imagen'));
+    const lector = new FileReader();
+    lector.onerror = () => mal(new Error('No se pudo leer la imagen'));
+    lector.onload = () => {
+      const img = new Image();
+      img.onerror = () => mal(new Error('No se pudo leer la imagen'));
+      img.onload = () => {
+        const factor = Math.min(1, 600 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * factor);
+        c.height = Math.round(img.height * factor);
+        const g = c.getContext('2d');
+        g.fillStyle = '#fff';
+        g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 0, 0, c.width, c.height);
+        ok(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = lector.result;
+    };
+    lector.readAsDataURL(archivo);
+  });
+}
+
+const vacio = m => `<div class="vacio">${esc(m)}</div>`;
+
+function hoy(){
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+const avatar = (t=36) => `<svg class="avatar" width="${t}" height="${t}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="currentColor" opacity=".2"/><circle cx="24" cy="19" r="8" fill="currentColor"/><path d="M8 41c2-9 9-13 16-13s14 4 16 13a24 24 0 0 1-32 0z" fill="currentColor"/></svg>`;
+
+let toastTimer = null;
+function toast(msg, tipo){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = tipo || '';
+  t.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3500);
+}
+
+const T = fn => async function(...a){
+  try { await fn.apply(this, a); }
+  catch(e){ toast(e.message || String(e), 'error'); }
+};
+
+let sesion = null;
+try { sesion = JSON.parse(localStorage.getItem('sesion') || 'null'); } catch(e) {}
+function guardarSesion(){
+  try { if (sesion) localStorage.setItem('sesion', JSON.stringify(sesion)); else localStorage.removeItem('sesion'); } catch(e) {}
+}
+
+async function api(ruta, datos){
+  const opts = {method: datos ? 'POST' : 'GET', headers: {}};
+  if (sesion) opts.headers['X-Token'] = sesion.token;
+  if (datos){
+    opts.headers['Content-Type'] = 'application/x-www-form-urlencoded;charset=UTF-8';
+    opts.body = new URLSearchParams(datos).toString();
+  }
+  let r;
+  try { r = await fetch(ruta, opts); }
+  catch(e){ throw new Error('No hay conexion con el programa Java. ¿Sigue ejecutandose?'); }
+  let j = {}, esJson = false;
+  try { j = await r.json(); esJson = true; } catch(e) {}
+  if (!esJson) throw new Error('Esta pagina no esta conectada al programa Java. Ejecuta Main y abre http://localhost:8080');
+  if (r.status === 401 && sesion){
+    sesion = null; guardarSesion(); clearInterval(temporizador); vistaLogin();
+    throw new Error(j.error || 'Sesion vencida');
+  }
+  if (!r.ok || j.ok === false) throw new Error(j.error || 'Ocurrio un error');
+  return j;
+}
+
+let metodoElegido = '', fotoTmp = '';
+let tab = '', menu = [], carrito = {}, cantTmp = {};
+let ingredientes = [], productosAdm = [], recetaTmp = [], listaPed = [];
+let alertas = [], temporizador = null;
+let fechaPed = hoy(), fechaGas = hoy(), fechaFin = hoy();
+
+function cabecera(){
+  let der = '';
+  if (sesion){
+    const campana = sesion.tipo === 'VENDEDOR'
+      ? `<button class="campana" onclick="abrirAyuda()" title="Ayuda y alertas">🔔<span id="badge" class="badge ${alertas.length ? '' : 'oculto'}">${alertas.length}</span></button>` : '';
+    const botonLibro = sesion.tipo === 'VENDEDOR'
+      ? `<button class="libro" onclick="abrirLibro()" title="Libro de recetas"><span class="ico">📖</span><span>Libro de recetas</span></button>` : '';
+    der = `${campana}${botonLibro}
+      <div class="usuario">${avatar(38)}<div class="datos"><b>${esc(sesion.nombre)}</b><small>${sesion.tipo === 'VENDEDOR' ? 'Emprendedor' : 'Comprador'}</small></div></div>
+      <button class="btn peq claro" onclick="salir()">Salir</button>`;
+  }
+  $('#cabecera').innerHTML = `<div class="marca"><span class="logo">C</span><span class="txt">Cravio</span></div>${der}`;
+}
+
+function vistaLogin(){
+  clearInterval(temporizador);
+  alertas = [];
+  cabecera();
+  $('#app').innerHTML = `
+  <section class="login"><div class="tarjeta centro">
+    <div class="avatar-grande">${avatar(88)}</div>
+    <h2 style="margin-top:0">Bienvenido</h2>
+    <form onsubmit="event.preventDefault();enviarLogin()">
+      <label>Usuario<input id="f-usuario" required maxlength="30" autocomplete="username"></label>
+      <label>Contraseña<input id="f-clave" type="password" required autocomplete="current-password"></label>
+      <button class="btn grande" type="submit">Entrar</button>
+    </form>
+    <p class="pista">Usuarios de prueba (clave <b>1234</b>):</p>
+    <div class="fila" style="margin-top:6px">
+      <button type="button" class="btn borde peq" style="flex:1" onclick="rellenar('comprador')">🛒 Comprador</button>
+      <button type="button" class="btn borde peq" style="flex:1" onclick="rellenar('admin')">👨‍🍳 Emprendedor</button>
+    </div>
+  </div></section>`;
+}
+
+function rellenar(usuario){
+  $('#f-usuario').value = usuario;
+  $('#f-clave').value = '1234';
+}
+
+const enviarLogin = T(async () => {
+  const usuario = $('#f-usuario').value.trim();
+  const clave = $('#f-clave').value;
+  const j = await api('/api/login', {usuario, clave});
+  sesion = {token: j.token, nombre: j.nombre, usuario: j.usuario, tipo: j.tipo};
+  guardarSesion();
+  entrar();
+});
+
+function salir(){
+  sesion = null; guardarSesion(); carrito = {};
+  vistaLogin();
+}
+
+const TABS = {
+  COMPRADOR: [['menu','🍽️ Menú'], ['descuentos','🏷️ Descuentos'], ['postres','🍰 Postres'], ['vegetales','🥗 Vegetales'], ['carrito','🛒 Carrito'], ['pedidos','🧾 Mis pedidos']],
+  VENDEDOR: [['ingredientes','🥔 Ingredientes'], ['productos','🍟 Productos'], ['pedidos','📋 Pedidos'], ['gastos','💸 Gastos'], ['finanzas','📊 Finanzas']]
+};
+
+function entrar(){
+  tab = sesion.tipo === 'VENDEDOR' ? 'ingredientes' : 'menu';
+  $('#app').innerHTML = `<nav class="tabs" id="tabs"></nav><div id="banner"></div><div id="vista"></div>`;
+  cabecera(); pintarTabs(); cargarVista();
+  clearInterval(temporizador);
+  if (sesion.tipo === 'VENDEDOR'){
+    cargarAlertas();
+    temporizador = setInterval(cargarAlertas, 8000);
+  }
+}
+
+function pintarTabs(){
+  const n = Object.values(carrito).reduce((a,b) => a + b, 0);
+  $('#tabs').innerHTML = TABS[sesion.tipo].map(([id, nombre]) =>
+    `<button class="${tab === id ? 'act' : ''}" onclick="cambiarTab('${id}')">${nombre}${id === 'carrito' && n ? `<span class="n">${n}</span>` : ''}</button>`).join('');
+}
+
+function cambiarTab(id){ tab = id; pintarTabs(); cargarVista(); }
+
+const cargarVista = T(async () => {
+  const mapa = {
+    COMPRADOR: {menu: () => vMenu(''), descuentos: () => vMenu('DESCUENTO'), postres: () => vMenu('POSTRE'), vegetales: () => vMenu('VEGETAL'), carrito: vCarrito, pedidos: vMisPedidos},
+    VENDEDOR: {ingredientes: vIngredientes, productos: vProductos, pedidos: vPedidosAdm, gastos: vGastos, finanzas: vFinanzas}
+  };
+  await mapa[sesion.tipo][tab]();
+});
+
+async function cargarAlertas(){
+  try {
+    const j = await api('/api/notificaciones');
+    alertas = j.notificaciones;
+    const b = $('#badge');
+    if (b){ b.textContent = alertas.length; b.classList.toggle('oculto', !alertas.length); }
+    pintarBanner();
+  } catch(e) {}
+}
+function pintarBanner(){
+  const b = $('#banner');
+  if (!b) return;
+  b.innerHTML = alertas.length
+    ? `<div class="alerta"><b>⚠️ Atención</b><ul>${alertas.map(a => `<li>${esc(a)}</li>`).join('')}</ul><button class="btn peq" onclick="limpiarAlertas()">Entendido</button></div>` : '';
+}
+const limpiarAlertas = T(async () => {
+  await api('/api/notificaciones-limpiar', {});
+  alertas = []; pintarBanner(); cabecera();
+});
+const AYUDA = [
+  {id:'inicio', ico:'🚀', titulo:'Por dónde empezar', resumen:'Los 5 pasos para armar tu negocio', tab:'ingredientes', html:`
+    <p>Sigue este orden la primera vez. Cada paso depende del anterior:</p>
+    <ol>
+      <li><b>Ingredientes:</b> registra todo lo que usas para cocinar (papa, salchicha, aceite...) con cuánto tienes y cuánto cuesta.</li>
+      <li><b>Productos:</b> crea lo que vendes (por ejemplo, Salchipapa) y arma su receta con esos ingredientes.</li>
+      <li><b>Compartir con compradores:</b> los compradores entran con su usuario desde la pantalla de inicio y hacen sus pedidos.</li>
+      <li><b>Durante el día:</b> revisa los pedidos que llegan, reabastece ingredientes y anota tus gastos.</li>
+      <li><b>Al final del día:</b> entra a <b>Finanzas</b> y mira cuánto vendiste, cuánto debes reservar y cuánto ganaste de verdad.</li>
+    </ol>`},
+
+  {id:'ingredientes', ico:'🥔', titulo:'Ingredientes (tu inventario)', resumen:'Qué tienes y cuánto cuesta cada cosa', tab:'ingredientes', html:`
+    <h4>¿Para qué sirve?</h4>
+    <p>Es tu bodega. Aquí le dices al sistema qué ingredientes tienes, en qué unidad los mides y cuánto te cuesta cada unidad. Con esto el sistema sabe cuánto cuesta preparar cada producto y cuándo se te acaba algo.</p>
+    <h4>Cómo agregar un ingrediente</h4>
+    <ol>
+      <li>Escribe el <b>nombre</b> (ej: Papa).</li>
+      <li>Elige la <b>unidad</b>: g (gramos), kg, ml, l o unidad (para cosas que cuentas, como salchichas o huevos).</li>
+      <li>Escribe la <b>cantidad que tienes</b> ahora mismo.</li>
+      <li>Escribe el <b>costo por cada unidad</b>, no el precio total de la bolsa.</li>
+      <li>Pulsa <b>Guardar ingrediente</b>.</li>
+    </ol>
+    <div class="ejemplo"><b>Ejemplo:</b> compraste 1 kg de papa en $3.000. Si la unidad es <b>g</b>, tienes 1000 g y el costo por g es <b>$3</b> (3.000 ÷ 1.000). Si la unidad es <b>kg</b>, tienes 1 kg y el costo por kg es <b>$3.000</b>.</div>
+    <div class="cuidado">⚠️ Usa la misma unidad cuando armes la receta. Si guardaste la papa en gramos, en la receta escribe gramos.</div>
+    <h4>Reabastecer</h4>
+    <p>Cuando compres más, escribe en la fila del ingrediente <b>cuánto compraste</b> (se suma a lo que ya tenías) y, si el precio cambió, el <b>nuevo costo</b>. Pulsa <b>Sumar</b>.</p>
+    <p>Si cambias el costo, todos los productos que usan ese ingrediente actualizan su costo y su ganancia desde ese momento.</p>
+    <h4>Cuando algo se agota</h4>
+    <p>Si un ingrediente llega a 0 (o no alcanza para una unidad), los productos que lo usan quedan <b>fuera de venta</b> hasta que reabastezcas.</p>`},
+
+  {id:'productos', ico:'🍟', titulo:'Productos y recetas', resumen:'Lo que vendes y qué lleva cada uno', tab:'productos', html:`
+    <h4>¿Para qué sirve?</h4>
+    <p>Aquí creas lo que ofreces a tus clientes. Cada producto tiene un <b>precio de venta</b> y una <b>receta</b>: la lista de ingredientes y cantidades que gasta <b>una sola unidad</b>. Gracias a la receta, el sistema descuenta los ingredientes automáticamente en cada pedido.</p>
+    <h4>Cómo crear un producto</h4>
+    <ol>
+      <li>Escribe el <b>nombre</b> y el <b>precio de venta</b>.</li>
+      <li>Sube una <b>foto</b> del producto (opcional). Los compradores la verán en el menú. Si no subes foto se muestra la inicial del nombre.</li>
+      <li>Elige la <b>categoría</b> (Comida, Postre o Vegetal) y, si quieres, un <b>descuento</b>.</li>
+      <li>En la receta, elige un <b>ingrediente</b>, escribe la <b>cantidad para 1 unidad</b> y pulsa <b>Añadir a la receta</b>. <b>Repite con todos los ingredientes que lleve</b> (papa, salchicha, ensalada, salsas...). Si falta alguno, agrégalo antes en la pestaña <b>Ingredientes</b>.</li>
+      <li>Mira el <b>costo estimado</b> que aparece debajo: es lo que te cuesta preparar 1 unidad.</li>
+      <li>Pulsa <b>Crear producto</b>.</li>
+    </ol>
+    <div class="ejemplo"><b>Ejemplo, Salchipapa a $8.000:</b>
+      <table><tr><td>200 g de papa × $3</td><td class="der">$600</td></tr>
+      <tr><td>1 salchicha × $1.500</td><td class="der">$1.500</td></tr>
+      <tr><td><b>Costo por unidad</b></td><td class="der"><b>$2.100</b></td></tr>
+      <tr><td><b>Ganancia por unidad</b> (8.000 − 2.100)</td><td class="der"><b>$5.900</b></td></tr></table></div>
+    <h4>En la lista de productos verás</h4>
+    <ul>
+      <li><b>Costo:</b> lo que gastas en ingredientes por unidad.</li>
+      <li><b>Ganancia por unidad:</b> precio − costo. En rojo significa que estás vendiendo a pérdida.</li>
+      <li><b>Disponible / Fuera de venta:</b> depende de si hay ingredientes suficientes.</li>
+      <li><b>Guardar precio:</b> cambia el precio cuando lo necesites.</li>
+      <li><b>Descuento:</b> puedes ponerlo o quitarlo cuando quieras (ver el tema <i>Categorías y descuentos</i>).</li>
+    </ul>
+    <div class="consejo">💡 Si tu ganancia por unidad es muy baja, sube el precio o busca ingredientes más baratos.</div>`},
+
+  {id:'descuentos', ico:'🏷️', titulo:'Categorías y descuentos', resumen:'Postres, vegetales y ofertas para tus compradores', tab:'productos', html:`
+    <h4>Categorías</h4>
+    <p>Cada producto tiene una categoría: <b>Comida</b>, <b>Postre</b> o <b>Vegetal</b>. Tus compradores las ven en pestañas separadas (<b>Postres</b> y <b>Vegetales</b>), además del <b>Menú</b> que muestra todo.</p>
+    <h4>Descuentos</h4>
+    <ul>
+      <li><b>Porcentaje (%):</b> por ejemplo 20% rebaja un quinto del precio (de 1 a 90%).</li>
+      <li><b>Valor fijo ($):</b> por ejemplo $1.000 menos (debe ser menor que el precio).</li>
+    </ul>
+    <p>Los productos con descuento aparecen en la pestaña <b>Descuentos</b> del comprador, con el precio anterior tachado y el precio final.</p>
+    <div class="ejemplo"><b>Ejemplo:</b> Salchipapa a $8.000 con 25% de descuento → el comprador paga <b>$6.000</b> y en su factura aparece cuánto ahorró.</div>
+    <div class="cuidado">⚠️ Tu <b>ganancia por unidad</b> se calcula con el precio final (ya con el descuento). Fíjate que no quede en rojo.</div>
+    <p>Para quitar un descuento, elige <b>Sin descuento</b> en la tarjeta del producto y pulsa <b>Guardar descuento</b>.</p>`},
+
+  {id:'recetas', ico:'📖', titulo:'Libro de recetas y Cravios', resumen:'Aprende a preparar postres, comidas rápidas y almuerzos', html:`
+    <p>El botón <b>Libro de recetas</b> (junto a la campana) abre a <b>Cravios</b>, tu asistente de cocina.</p>
+    <ol>
+      <li>Elige una categoría: <b>Postres</b>, <b>Comidas rápidas</b> o <b>Almuerzos</b>.</li>
+      <li>Escoge la receta que quieres aprender (por ejemplo <i>Perro suizo</i> o <i>Salchipapa con carne</i>).</li>
+      <li>Verás los ingredientes con sus cantidades, la preparación paso a paso, el tiempo y un consejo.</li>
+      <li>Usa los botones <b>+</b> y <b>−</b> para cambiar las porciones y las cantidades se recalculan.</li>
+    </ol>
+    <h4>Pregúntale a Cravios</h4>
+    <ul>
+      <li>«¿Cuánta papa necesito para 6 personas?»</li>
+      <li>«¿Cómo se prepara?» o «Paso 3»</li>
+      <li>«¿Con qué reemplazo la mantequilla?»</li>
+    </ul>
+    <div class="consejo">Cuando te guste una receta, crea el producto en <b>Productos</b> con sus ingredientes y el sistema calcula tu costo y ganancia.</div>
+    <div class="cuidado">Cravios responde con las recetas del libro. No tiene internet ni inventa recetas nuevas.</div>`},
+
+  {id:'pedidos', ico:'📋', titulo:'Pedidos recibidos', resumen:'Lo que han comprado tus clientes', tab:'pedidos', html:`
+    <h4>¿Para qué sirve?</h4>
+    <p>Aquí aparece cada pedido que hacen tus compradores, con quién lo hizo y cuánto pagó.</p>
+    <h4>Cómo funciona un pedido</h4>
+    <ol>
+      <li>El comprador elige productos y confirma.</li>
+      <li>El sistema <b>descuenta los ingredientes</b> de la receta automáticamente.</li>
+      <li>Se genera la <b>factura</b> y se la muestra al comprador al instante.</li>
+      <li>Si algún producto se queda sin ingredientes, queda <b>fuera de venta</b> y recibes un aviso aquí en la campana.</li>
+    </ol>
+    <h4>Qué ves en la tabla</h4>
+    <ul>
+      <li><b>Pago:</b> si el cliente eligió <i>Tarjeta</i> o <i>Efectivo</i>.</li>
+      <li><b>Total:</b> lo que pagó el cliente.</li>
+      <li><b>Costo:</b> lo que gastaste en ingredientes para ese pedido.</li>
+      <li><b>Ganancia:</b> total − costo.</li>
+      <li><b>Factura:</b> abre la factura para verla o imprimirla.</li>
+    </ul>
+    <p>Usa el selector de <b>fecha</b> para ver los pedidos de otros días. Por defecto aparece hoy.</p>`},
+
+  {id:'gastos', ico:'💸', titulo:'Gastos', resumen:'Lo que gastas además de los ingredientes', tab:'gastos', html:`
+    <h4>¿Para qué sirve?</h4>
+    <p>Para anotar los gastos del negocio que <b>no son ingredientes</b>: gas, transporte, empaques, servilletas, arriendo del puesto, publicidad, etc. Se restan de tus ganancias en el cierre del día.</p>
+    <h4>Cómo registrar un gasto</h4>
+    <ol>
+      <li>Escribe en qué gastaste (ej: Gas).</li>
+      <li>Escribe el valor.</li>
+      <li>Pulsa <b>Guardar gasto</b>. Queda anotado con la fecha de hoy.</li>
+    </ol>
+    <div class="cuidado">⚠️ <b>No registres aquí la compra de ingredientes.</b> El costo de los ingredientes ya se calcula solo a partir de las recetas y las ventas. Si lo anotas también como gasto, se restaría dos veces y tu ganancia saldría más baja de lo real.</div>
+    <p>Para ver gastos de otro día, cambia la fecha en el selector.</p>`},
+
+  {id:'finanzas', ico:'📊', titulo:'Finanzas: el cierre del día', resumen:'Cuánto vendiste, cuánto reservar y cuánto ganaste', tab:'finanzas', html:`
+    <h4>¿Para qué sirve?</h4>
+    <p>Te dice, al final del día, si tu negocio realmente ganó plata y cuánto dinero debes apartar para volver a comprar ingredientes. Elige la fecha arriba para ver cualquier día.</p>
+    <h4>Qué significa cada cifra</h4>
+    <ul>
+      <li><b>Ventas totales:</b> todo el dinero que entró por los pedidos del día.</li>
+      <li><b>Costo de ingredientes usados:</b> lo que costaron los ingredientes de lo que vendiste (según las recetas).</li>
+      <li><b>Otros gastos:</b> la suma de los gastos que registraste en la pestaña Gastos.</li>
+      <li><b>Reservar para reinvertir:</b> el dinero que no es tuyo todavía: es lo que necesitas para volver a comprar los ingredientes que gastaste hoy. Si no lo apartas, mañana no podrás reponer tu inventario.</li>
+      <li><b>Ganancia real:</b> lo que de verdad te queda como ganancia.</li>
+    </ul>
+    <h4>Las fórmulas</h4>
+    <div class="formula">Ganancia real = Ventas − Costo de ingredientes − Otros gastos</div>
+    <div class="formula">Reservar para reinvertir = Costo de ingredientes usados</div>
+    <h4>Ejemplo completo</h4>
+    <div class="ejemplo">Vendiste 10 salchipapas a $8.000 y registraste $3.000 de gas:
+      <table><tr><td>Ventas</td><td class="der">$80.000</td></tr>
+      <tr><td>Costo de ingredientes (10 × $2.100)</td><td class="der">− $21.000</td></tr>
+      <tr><td>Otros gastos (gas)</td><td class="der">− $3.000</td></tr>
+      <tr><td><b>Ganancia real</b></td><td class="der"><b class="verde">$56.000</b></td></tr>
+      <tr><td><b>Reservar para reinvertir</b></td><td class="der"><b>$21.000</b></td></tr></table>
+      De los $80.000 que entraron, $21.000 los apartas para reponer ingredientes, $3.000 se fueron en gas, y <b>$56.000</b> son tu ganancia.</div>
+    <h4>Cómo leer el resultado</h4>
+    <ul>
+      <li>Ganancia en <b class="verde">verde</b>: el día fue rentable.</li>
+      <li>Ganancia en <b class="rojo">rojo</b>: gastaste más de lo que vendiste. Revisa precios y gastos.</li>
+      <li>Si todo sale en $0, ese día no hubo pedidos.</li>
+    </ul>
+    <div class="consejo">💡 Para que las cifras sean reales: mantén los costos de los ingredientes actualizados (usa <b>Reabastecer</b> cuando cambie el precio) y registra todos tus gastos del día.</div>`},
+
+  {id:'alertas', ico:'🔔', titulo:'Alertas de agotado', resumen:'Cómo te avisa el sistema', tab:'ingredientes', html:`
+    <h4>¿Cómo funcionan?</h4>
+    <p>Cuando un pedido gasta los ingredientes y un producto ya no se puede preparar, ese producto pasa a <b>fuera de venta</b> automáticamente: los compradores lo ven como <i>Agotado</i> y no pueden pedirlo.</p>
+    <p>En ese momento la campana muestra un <b>número rojo</b> y aparece un aviso arriba de la página. Al abrir la campana ves el detalle en la parte superior.</p>
+    <h4>Qué hacer</h4>
+    <ol>
+      <li>Ve a <b>Ingredientes</b> y compra o reabastece lo que se acabó.</li>
+      <li>En cuanto haya ingredientes suficientes, el producto vuelve a estar disponible solo.</li>
+      <li>Pulsa <b>Entendido</b> para limpiar el aviso.</li>
+    </ol>`}
+];
+
+function abrirAyuda(){
+  $('#modal .caja').classList.add('ancha');
+  ayudaLista();
+  $('#modal').classList.remove('oculto');
+}
+
+function ayudaLista(){
+  const avisos = alertas.length ? `<div class="alerta-ayuda"><b>⚠️ Atención</b><ul>${alertas.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+    <button class="btn peq" onclick="limpiarAlertas().then(ayudaLista)">Entendido</button></div>` : '';
+  $('#modal-contenido').innerHTML = `<div class="ayuda">
+    <h2>🔔 Ayuda y alertas</h2>
+    ${avisos}
+    <p class="ayuda-intro">Elige un tema para ver cómo funciona y cómo usarlo:</p>
+    ${AYUDA.map(t => `<button class="tema" onclick="ayudaTema('${t.id}')"><span class="ico">${t.ico}</span><span><b>${t.titulo}</b><small>${t.resumen}</small></span><span class="flecha">›</span></button>`).join('')}
+    <div class="acciones"><button class="btn" onclick="cerrarModal()">Cerrar</button></div></div>`;
+}
+
+function ayudaTema(id){
+  const t = AYUDA.find(x => x.id === id);
+  $('#modal-contenido').innerHTML = `<div class="ayuda">
+    <h2>${t.ico} ${t.titulo}</h2>
+    <div class="ayuda-cuerpo">${t.html}</div>
+    <div class="acciones">
+      <button class="btn borde" onclick="ayudaLista()">← Volver</button>
+      ${t.tab ? `<button class="btn" onclick="irASeccion('${t.tab}')">Ir a esta sección</button>` : `<button class="btn" onclick="cerrarModal()">Cerrar</button>`}
+    </div></div>`;
+  $('#modal').scrollTop = 0;
+}
+
+let libro = null;
+
+const abrirLibro = T(async () => {
+  if (!libro) libro = await api('/api/recetario');
+  libro.actual = null;
+  libro.mensajes = [];
+  $('#modal .caja').classList.add('ancha');
+  libroInicio();
+  $('#modal').classList.remove('oculto');
+});
+
+function textoChat(t){ return esc(t); }
+
+function libroCabecera(titulo){
+  return `<div class="cravios-cab"><div class="cravios-av">C</div><h2>${titulo}</h2></div>`;
+}
+
+function libroInicio(){
+  $('#modal-contenido').innerHTML = `<div class="ayuda">
+    ${libroCabecera('Libro de recetas')}
+    <div class="chat"><div class="burbuja cravios">${textoChat(libro.saludo)}</div></div>
+    <div class="opciones">${libro.categorias.map(c => `
+      <button class="opcion" onclick="libroCategoria('${c.codigo}')">${esc(c.nombre)}<small>${c.cantidad} recetas</small></button>`).join('')}
+    </div>
+    <div class="acciones"><button class="btn" onclick="cerrarModal()">Cerrar</button></div></div>`;
+  $('#modal').scrollTop = 0;
+}
+
+function libroCategoria(codigo){
+  const cat = libro.categorias.find(c => c.codigo === codigo);
+  const lista = libro.recetas.filter(r => r.categoria === codigo);
+  const familias = [];
+  lista.forEach(r => { if (!familias.includes(r.familia)) familias.push(r.familia); });
+  $('#modal-contenido').innerHTML = `<div class="ayuda">
+    ${libroCabecera('Libro de recetas')}
+    <div class="chat">
+      <div class="burbuja yo">${esc(cat.nombre)}</div>
+      <div class="burbuja cravios">¡Excelente! Estas son las recetas de ${esc(cat.nombre.toLowerCase())}. Elige una para aprender cómo se hace y qué ingredientes lleva.</div>
+    </div>
+    ${familias.map(f => `<h3 class="familia">${esc(f)}</h3><div class="variantes">${lista.filter(r => r.familia === f).map(r => `
+      <button class="variante" onclick="libroReceta(${r.id})"><b>${esc(r.nombre)}</b><small>${esc(r.descripcion)}</small></button>`).join('')}</div>`).join('')}
+    <div class="acciones"><button class="btn borde" onclick="libroInicio()">← Volver</button><button class="btn" onclick="cerrarModal()">Cerrar</button></div></div>`;
+  $('#modal').scrollTop = 0;
+}
+
+const libroReceta = T(async id => {
+  const r = await api('/api/receta?id=' + id);
+  libro.actual = {id, receta: r};
+  libro.mensajes = [{de: 'cravios', texto: `Elegiste ${r.nombre}. Pregúntame lo que quieras: ingredientes, cantidades, pasos, cuánto tarda o cómo hacerla para más personas.`}];
+  $('#modal-contenido').innerHTML = `<div class="ayuda">
+    ${libroCabecera(esc(r.nombre))}
+    <div id="libro-receta"></div>
+    <div class="chat-caja">
+      <b>Pregúntale a Cravios</b>
+      <div class="chat-msgs" id="chat-msgs"></div>
+      <div class="chat-rapido">
+        <button onclick="preguntaRapida('¿Qué ingredientes lleva?')">Ingredientes</button>
+        <button onclick="preguntaRapida('¿Cómo se prepara?')">Preparación</button>
+        <button onclick="preguntaRapida('¿Cuánto tiempo se demora?')">Tiempo</button>
+        <button onclick="preguntaRapida('Dame un consejo')">Consejo</button>
+        <button onclick="preguntaRapida('¿Con qué puedo reemplazar un ingrediente?')">Reemplazos</button>
+      </div>
+      <form class="chat-form" onsubmit="event.preventDefault();enviarChat()">
+        <input id="chat-texto" maxlength="300" placeholder="Ej: ¿cuánta papa necesito para 6 personas?" autocomplete="off">
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+    </div>
+    <div class="acciones"><button class="btn borde" onclick="libroCategoria('${r.categoria}')">← Otras recetas</button><button class="btn" onclick="cerrarModal()">Cerrar</button></div></div>`;
+  pintarLibroReceta();
+  pintarChat();
+  $('#modal').scrollTop = 0;
+});
+
+function pintarLibroReceta(){
+  const r = libro.actual.receta;
+  $('#libro-receta').innerHTML = `
+    <p style="margin:0 0 8px">${esc(r.descripcion)}</p>
+    <div class="receta-datos"><span class="dato">${esc(r.familia)}</span><span class="dato">Tiempo: ${esc(r.tiempo)}</span></div>
+    <div class="porciones"><b>Porciones:</b>
+      <button type="button" onclick="cambiarPorciones(-1)">−</button><b id="porc-num">${r.porciones}</b><button type="button" onclick="cambiarPorciones(1)">+</button>
+      <small class="pista" style="margin:0">La receta base es para ${r.porcionesBase}.</small></div>
+    <div class="receta-cols">
+      <div><h4 style="margin-top:0">Ingredientes</h4><ul>${r.ingredientes.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>
+      <div><h4 style="margin-top:0">Preparación</h4><ol>${r.pasos.map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
+    </div>
+    <div class="consejo"><b>Consejo de Cravios:</b> ${esc(r.consejo)}</div>`;
+}
+
+const cambiarPorciones = T(async d => {
+  const n = Math.max(1, Math.min(50, libro.actual.receta.porciones + d));
+  await recargarReceta(n);
+});
+
+async function recargarReceta(n){
+  const r = await api('/api/receta?id=' + libro.actual.id + '&porciones=' + n);
+  libro.actual.receta = r;
+  pintarLibroReceta();
+}
+
+function pintarChat(){
+  const caja = $('#chat-msgs');
+  if (!caja) return;
+  caja.innerHTML = libro.mensajes.map(m => `<div class="burbuja ${m.de}">${textoChat(m.texto)}</div>`).join('');
+  caja.scrollTop = caja.scrollHeight;
+}
+
+function preguntaRapida(t){
+  $('#chat-texto').value = t;
+  enviarChat();
+}
+
+const enviarChat = T(async () => {
+  const campo = $('#chat-texto');
+  const texto = campo.value.trim();
+  if (!texto) return;
+  campo.value = '';
+  libro.mensajes.push({de: 'yo', texto});
+  pintarChat();
+  const j = await api('/api/cravios', {id: libro.actual.id, mensaje: texto, porciones: libro.actual.receta.porciones});
+  libro.mensajes.push({de: 'cravios', texto: j.respuesta});
+  if (j.porciones !== libro.actual.receta.porciones) await recargarReceta(j.porciones);
+  pintarChat();
+  campo.focus();
+});
+
+function irASeccion(id){ cerrarModal(); cambiarTab(id); window.scrollTo(0, 0); }
+
+const SECCIONES = {
+  '': {titulo: 'Menú', vacio: 'Aún no hay productos. Vuelve pronto.'},
+  DESCUENTO: {titulo: '🏷️ Descuentos', vacio: 'Por ahora no hay productos con descuento. Vuelve pronto.'},
+  POSTRE: {titulo: '🍰 Postres', vacio: 'Aún no hay postres. Vuelve pronto.'},
+  VEGETAL: {titulo: '🥗 Vegetales', vacio: 'Aún no hay vegetales. Vuelve pronto.'}
+};
+
+function insigniaDescuento(p){
+  if (p.descTipo === 'PORCENTAJE') return '-' + p.descValor + '%';
+  if (p.descTipo === 'FIJO') return '-' + money(p.descValor);
+  return '';
+}
+
+function precioHtml(p){
+  if (p.descTipo === 'NINGUNO') return `<div class="precio">${money(p.precio)}</div>`;
+  return `<div class="precio"><span class="tachado">${money(p.precio)}</span> ${money(p.precioFinal)}
+    <span class="oferta">${insigniaDescuento(p)}</span></div>`;
+}
+
+async function vMenu(filtro){
+  filtro = filtro || '';
+  const j = await api('/api/menu');
+  menu = j.productos;
+  const sec = SECCIONES[filtro];
+  const lista = menu.filter(p => filtro === '' ? true : filtro === 'DESCUENTO' ? p.descTipo !== 'NINGUNO' : p.categoria === filtro);
+  $('#vista').innerHTML = `<h2>${sec.titulo}</h2>` + (lista.length ? `<div class="grid">${lista.map(p => `
+    <div class="tarjeta prod ${p.disponible ? '' : 'agotado'}">
+      <div class="foto">${fotoImg(p)}</div>
+      <h3>${esc(p.nombre)}</h3>
+      <div class="cat">${esc(p.etiqueta)}</div>
+      ${precioHtml(p)}
+      ${p.disponible ? `
+        <div class="cant"><button onclick="cambiarCant(${p.id},-1)">−</button><span id="q${p.id}">${cantTmp[p.id] || 1}</span><button onclick="cambiarCant(${p.id},1)">+</button></div>
+        <button class="btn" onclick="agregarCarrito(${p.id})">Agregar al carrito</button>`
+        : `<span class="etiqueta roja">Agotado</span>`}
+    </div>`).join('')}</div>` : vacio(sec.vacio));
+}
+
+function cambiarCant(id, d){
+  const n = Math.max(1, Math.min(99, (cantTmp[id] || 1) + d));
+  cantTmp[id] = n;
+  $('#q' + id).textContent = n;
+}
+
+function agregarCarrito(id){
+  carrito[id] = (carrito[id] || 0) + (cantTmp[id] || 1);
+  cantTmp[id] = 1;
+  const p = menu.find(x => x.id === id);
+  toast('Agregado: ' + p.nombre, 'ok');
+  pintarTabs();
+  $('#q' + id).textContent = 1;
+}
+
+async function vCarrito(){
+  const j = await api('/api/menu');
+  menu = j.productos;
+  for (const id of Object.keys(carrito)){
+    const p = menu.find(x => x.id == id);
+    if (!p || !p.disponible) delete carrito[id];
+  }
+  pintarTabs();
+  const ids = Object.keys(carrito);
+  if (!ids.length){ $('#vista').innerHTML = `<h2>Carrito</h2>` + vacio('Tu carrito está vacío. Ve al menú y agrega productos.'); return; }
+  let total = 0;
+  const filas = ids.map(id => {
+    const p = menu.find(x => x.id == id), c = carrito[id], sub = p.precioFinal * c;
+    total += sub;
+    return `<tr><td><div class="fila" style="flex-wrap:nowrap;align-items:center"><div class="miniatura peq">${fotoImg(p)}</div>${esc(p.nombre)}</div></td><td>${c}</td><td class="der">${p.descTipo === 'NINGUNO' ? '' : `<span class="tachado">${money(p.precio)}</span> `}${money(p.precioFinal)}</td><td class="der">${money(sub)}</td>
+      <td><button class="btn peq gris" onclick="quitarCarrito(${id})">Quitar</button></td></tr>`;
+  }).join('');
+  $('#vista').innerHTML = `<h2>Carrito</h2><div class="tarjeta">
+    <div class="tabla-wrap"><table><tr><th>Producto</th><th>Cant.</th><th class="der">Precio</th><th class="der">Subtotal</th><th></th></tr>${filas}</table></div>
+    <div class="total">Total: ${money(total)}</div>
+    <h4>Método de pago</h4>
+    <div class="pago">
+      <label><input type="radio" name="metodo" value="TARJETA" ${metodoElegido === 'TARJETA' ? 'checked' : ''} onchange="metodoElegido=this.value"><span><b>Tarjeta</b><small>Débito o crédito</small></span></label>
+      <label><input type="radio" name="metodo" value="EFECTIVO" ${metodoElegido === 'EFECTIVO' ? 'checked' : ''} onchange="metodoElegido=this.value"><span><b>Efectivo</b><small>Pagas al recibir tu pedido</small></span></label>
+    </div>
+    <button class="btn grande" onclick="confirmarPedido()">Confirmar pedido y ver factura</button></div>`;
+}
+
+function quitarCarrito(id){ delete carrito[id]; pintarTabs(); cargarVista(); }
+
+const confirmarPedido = T(async () => {
+  const items = Object.keys(carrito).map(id => id + ':' + carrito[id]).join(',');
+  if (!metodoElegido){ toast('Elige un método de pago: tarjeta o efectivo', 'error'); return; }
+  const j = await api('/api/pedido', {items, metodo: metodoElegido});
+  carrito = {}; metodoElegido = '';
+  tab = 'menu'; pintarTabs(); cargarVista();
+  mostrarFactura(j.pedido);
+});
+
+async function vMisPedidos(){
+  const j = await api('/api/mis-pedidos');
+  listaPed = j.pedidos;
+  $('#vista').innerHTML = `<h2>Mis pedidos</h2>` + (listaPed.length ? listaPed.map((p, i) => `
+    <div class="tarjeta fila" style="align-items:center;justify-content:space-between">
+      <div><b>Pedido #${p.numero}</b><br><small>${esc(p.fecha)} · ${p.items.length} producto(s)</small></div>
+      <div><b>${money(p.total)}</b></div>
+      <button class="btn peq" onclick="verFactura(${i})">Ver factura</button>
+    </div>`).join('') : vacio('Todavía no has hecho pedidos.'));
+}
+function verFactura(i){ mostrarFactura(listaPed[i]); }
+
+function mostrarFactura(p){
+  $('#modal-contenido').innerHTML = `
+    <div id="factura" class="factura">
+      <h2>FACTURA #${p.numero}</h2>
+      <p><b>Cliente:</b> ${esc(p.cliente)}<br><b>Fecha:</b> ${esc(p.fecha)}<br><b>Método de pago:</b> ${p.metodo === 'TARJETA' ? 'Tarjeta' : 'Efectivo'}</p>
+      <div class="tabla-wrap"><table><tr><th>Producto</th><th>Cant.</th><th class="der">Precio</th><th class="der">Subtotal</th></tr>
+      ${p.items.map(it => `<tr><td>${esc(it.nombre)}</td><td>${it.cantidad}</td><td class="der">${money(it.precio)}</td><td class="der">${money(it.subtotal)}</td></tr>`).join('')}
+      </table></div>
+      <div class="total">TOTAL: ${money(p.total)}</div>
+      ${p.ahorro > 0 ? `<div class="ahorro">🎉 Ahorraste ${money(p.ahorro)} con descuentos</div>` : ''}
+      <p style="text-align:center;color:#777">¡Gracias por tu compra!</p>
+    </div>
+    <div class="acciones"><button class="btn borde" onclick="window.print()">Imprimir / PDF</button><button class="btn" onclick="cerrarModal()">Cerrar</button></div>`;
+  $('#modal').classList.remove('oculto');
+}
+function cerrarModal(){
+  $('#modal').classList.add('oculto');
+  $('#modal .caja').classList.remove('ancha');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+
+async function vIngredientes(){
+  const j = await api('/api/ingredientes');
+  ingredientes = j.ingredientes;
+  $('#vista').innerHTML = `<h2>Ingredientes</h2>
+  <div class="tarjeta"><h3>Agregar ingrediente</h3>
+    <form onsubmit="event.preventDefault();agregarIngrediente()">
+      <div class="fila">
+        <label>Nombre<input id="i-nombre" required maxlength="60" placeholder="Papa"></label>
+        <label>Unidad<select id="i-unidad"><option>g</option><option>kg</option><option>ml</option><option>l</option><option>unidad</option></select></label>
+        <label>Cantidad que tienes<input id="i-cant" type="number" min="0" step="any" required></label>
+        <label>Costo por cada unidad<input id="i-costo" type="number" min="0" step="any" required></label>
+      </div>
+      <button class="btn" type="submit">Guardar ingrediente</button>
+    </form></div>
+  <div class="tarjeta"><h3>Inventario</h3>` + (ingredientes.length ? `
+    <div class="tabla-wrap"><table><tr><th>Ingrediente</th><th>Disponible</th><th>Costo unitario</th><th>Reabastecer (sumar)</th><th>Nuevo costo</th><th></th></tr>
+    ${ingredientes.map(i => `<tr>
+      <td><b>${esc(i.nombre)}</b></td>
+      <td class="${i.cantidad <= 0 ? 'rojo' : ''}">${i.cantidad} ${esc(i.unidad)}</td>
+      <td>${money2(i.costo)} / ${esc(i.unidad)}</td>
+      <td><input id="r-c${i.id}" type="number" min="0" step="any" placeholder="0"></td>
+      <td><input id="r-k${i.id}" type="number" min="0" step="any" value="${i.costo}"></td>
+      <td><button class="btn peq" onclick="reabastecer(${i.id})">Sumar</button> <button class="btn peq gris" onclick="eliminarIngrediente(${i.id})">Eliminar</button></td></tr>`).join('')}
+    </table></div>` : vacio('Aún no tienes ingredientes. Agrega el primero arriba.')) + `</div>`;
+}
+
+const agregarIngrediente = T(async () => {
+  await api('/api/ingrediente', {
+    nombre: $('#i-nombre').value, unidad: $('#i-unidad').value,
+    cantidad: $('#i-cant').value, costo: $('#i-costo').value
+  });
+  toast('Ingrediente guardado', 'ok');
+  await vIngredientes();
+});
+
+const reabastecer = T(async id => {
+  const cant = $('#r-c' + id).value;
+  if (!cant || Number(cant) <= 0){ toast('Escribe la cantidad que compraste', 'error'); return; }
+  await api('/api/reabastecer', {id, cantidad: cant, costo: $('#r-k' + id).value});
+  toast('Inventario actualizado', 'ok');
+  await vIngredientes();
+  await cargarAlertas();
+});
+
+const eliminarIngrediente = T(async id => {
+  if (!confirm('¿Eliminar este ingrediente del inventario?')) return;
+  await api('/api/ingrediente-eliminar', {id});
+  toast('Ingrediente eliminado', 'ok');
+  await vIngredientes();
+});
+
+async function vProductos(){
+  const [a, b] = await Promise.all([api('/api/ingredientes'), api('/api/productos-admin')]);
+  ingredientes = a.ingredientes; productosAdm = b.productos; recetaTmp = [];
+  $('#vista').innerHTML = `<h2>Productos y recetas</h2>
+  <div class="tarjeta"><h3>Nuevo producto</h3>` + (ingredientes.length ? `
+    <form onsubmit="event.preventDefault();crearProducto()" onkeydown="teclaFormulario(event)">
+      <div class="fila">
+        <label>Nombre<input id="p-nombre" required maxlength="60" placeholder="Salchipapa"></label>
+        <label>Precio de venta<input id="p-precio" type="number" min="0" step="any" required></label>
+      </div>
+      <div class="foto-form">
+        <div class="miniatura" id="p-foto-vista">?</div>
+        <label>Foto del producto (opcional)<input id="p-foto-archivo" type="file" accept="image/*" onchange="elegirFoto(this)"></label>
+        <button type="button" class="btn peq gris oculto" id="p-foto-quitar" onclick="quitarFotoNueva()">Quitar foto</button>
+      </div>
+      <div class="fila">
+        <label>Categoría<select id="p-cat">
+          <option value="COMIDA">Comida</option>
+          <option value="POSTRE">Postre</option>
+          <option value="VEGETAL">Vegetal</option>
+        </select></label>
+        <label>Descuento<select id="p-dtipo" onchange="mostrarValorDescuento('p-dtipo','p-dvalor-caja')">
+          <option value="NINGUNO">Sin descuento</option>
+          <option value="PORCENTAJE">Porcentaje (%)</option>
+          <option value="FIJO">Valor fijo ($)</option>
+        </select></label>
+        <label id="p-dvalor-caja" class="oculto">Valor del descuento<input id="p-dvalor" type="number" min="0" step="any"></label>
+      </div>
+      <h4>Receta: ingredientes para 1 unidad</h4>
+      <p class="pista" style="margin:0 0 8px">Añade todos los ingredientes que lleve: elige uno, escribe la cantidad y pulsa <b>Añadir</b>. Repite con el siguiente (salchicha, ensalada, salsas...) y al final pulsa <b>Crear producto</b>.</p>
+      <div class="fila">
+        <label>Ingrediente<select id="p-ing">${ingredientes.map(i => `<option value="${i.id}">${esc(i.nombre)} (${esc(i.unidad)})</option>`).join('')}</select></label>
+        <label>Cantidad<input id="p-cant" type="number" min="0" step="any"></label>
+        <button type="button" class="btn borde" style="margin-bottom:10px" onclick="anadirReceta()">Añadir a la receta</button>
+      </div>
+      <div id="receta-lista"></div>
+      <button class="btn grande" type="submit">Crear producto</button>
+    </form>` : vacio('Primero agrega ingredientes en la pestaña Ingredientes.')) + `</div>
+  <h3 style="margin-top:18px">Mis productos</h3><div id="lista-prod"></div>`;
+  fotoTmp = '';
+  pintarReceta(); pintarProductos();
+}
+
+const elegirFoto = T(async input => {
+  if (!input.files.length) return;
+  try { fotoTmp = await leerImagen(input.files[0]); }
+  catch(e){ input.value = ''; throw e; }
+  pintarFotoNueva();
+});
+
+function quitarFotoNueva(){
+  fotoTmp = '';
+  $('#p-foto-archivo').value = '';
+  pintarFotoNueva();
+}
+
+function pintarFotoNueva(){
+  $('#p-foto-vista').innerHTML = fotoTmp ? `<img src="${fotoTmp}" alt="Vista previa">` : '?';
+  $('#p-foto-quitar').classList.toggle('oculto', !fotoTmp);
+}
+
+function ingPorId(id){ return ingredientes.find(i => i.id == id); }
+
+function mostrarValorDescuento(idSelect, idCaja){
+  $('#' + idCaja).classList.toggle('oculto', $('#' + idSelect).value === 'NINGUNO');
+}
+
+function teclaFormulario(e){
+  if (e.key !== 'Enter' || e.target.tagName === 'BUTTON' || e.target.tagName === 'SUMMARY') return;
+  e.preventDefault();
+  if (e.target.id === 'p-cant' || e.target.id === 'p-ing') anadirReceta();
+}
+
+function anadirReceta(){
+  const id = $('#p-ing').value, cant = parseFloat($('#p-cant').value);
+  if (!(cant > 0)){ toast('Escribe una cantidad mayor a 0', 'error'); return; }
+  if (recetaTmp.some(r => r.id == id)){ toast('Ese ingrediente ya está en la receta', 'error'); return; }
+  recetaTmp.push({id, cant});
+  $('#p-cant').value = '';
+  const libre = [...$('#p-ing').options].find(o => !recetaTmp.some(r => r.id == o.value));
+  if (libre) $('#p-ing').value = libre.value;
+  $('#p-cant').focus();
+  pintarReceta();
+}
+
+function quitarReceta(i){ recetaTmp.splice(i, 1); pintarReceta(); }
+
+function pintarReceta(){
+  const cont = $('#receta-lista');
+  if (!cont) return;
+  if (!recetaTmp.length){ cont.innerHTML = `<p class="pista" style="color:#999;font-size:14px">Aún no has añadido ingredientes.</p>`; return; }
+  let costo = 0;
+  const chips = recetaTmp.map((r, i) => {
+    const ing = ingPorId(r.id); costo += ing.costo * r.cant;
+    return `<span class="chip">${r.cant} ${esc(ing.unidad)} de ${esc(ing.nombre)}<button type="button" onclick="quitarReceta(${i})">×</button></span>`;
+  }).join('');
+  cont.innerHTML = `<div class="chips">${chips}</div><p>Costo estimado por unidad: <b>${money2(costo)}</b></p>`;
+}
+
+const crearProducto = T(async () => {
+  if (!recetaTmp.length){ toast('Añade al menos un ingrediente a la receta', 'error'); return; }
+  await api('/api/producto', {
+    nombre: $('#p-nombre').value, precio: $('#p-precio').value, foto: fotoTmp,
+    categoria: $('#p-cat').value, descTipo: $('#p-dtipo').value, descValor: $('#p-dvalor').value,
+    receta: recetaTmp.map(r => r.id + ':' + r.cant).join(',')
+  });
+  toast('Producto creado', 'ok');
+  await vProductos();
+});
+
+function pintarProductos(){
+  const c = $('#lista-prod');
+  if (!c) return;
+  c.innerHTML = productosAdm.length ? productosAdm.map(p => `
+    <div class="tarjeta">
+      <div class="fila" style="justify-content:space-between;align-items:center">
+        <div class="fila" style="flex-wrap:nowrap;align-items:center"><div class="miniatura">${fotoImg(p)}</div><h3 style="margin:0">${esc(p.nombre)}</h3></div>
+        <span class="etiqueta ${p.disponible ? 'verde' : 'roja'}">${p.disponible ? 'Disponible' : 'Fuera de venta'}</span>
+      </div>
+      <p class="pista" style="margin:4px 0">${esc(p.etiqueta)}${p.descTipo !== 'NINGUNO' ? ` · Descuento <b>${insigniaDescuento(p)}</b>: precio final <b>${money(p.precioFinal)}</b>` : ''}</p>
+      <p style="margin:8px 0">${p.receta.map(r => `${r.cantidad} ${esc(r.unidad)} de ${esc(r.ingrediente)}`).join(' · ')}</p>
+      <div class="fila">
+        <div><small>Costo</small><br><b>${money2(p.costo)}</b></div>
+        <div><small>Ganancia por unidad</small><br><b class="${p.ganancia >= 0 ? 'verde' : 'rojo'}">${money2(p.ganancia)}</b></div>
+        <label style="max-width:170px;margin:0">Precio de venta<input id="np${p.id}" type="number" min="0" step="any" value="${p.precio}"></label>
+        <button class="btn peq" onclick="cambiarPrecio(${p.id})">Guardar precio</button>
+      </div>
+      <div class="fila" style="margin-top:8px">
+        <label style="max-width:190px;margin:0">Descuento<select id="dt${p.id}" onchange="mostrarValorDescuento('dt${p.id}','dc${p.id}')">
+          <option value="NINGUNO" ${p.descTipo === 'NINGUNO' ? 'selected' : ''}>Sin descuento</option>
+          <option value="PORCENTAJE" ${p.descTipo === 'PORCENTAJE' ? 'selected' : ''}>Porcentaje (%)</option>
+          <option value="FIJO" ${p.descTipo === 'FIJO' ? 'selected' : ''}>Valor fijo ($)</option>
+        </select></label>
+        <label id="dc${p.id}" class="${p.descTipo === 'NINGUNO' ? 'oculto' : ''}" style="max-width:140px;margin:0">Valor<input id="dv${p.id}" type="number" min="0" step="any" value="${p.descValor}"></label>
+        <button class="btn peq" onclick="cambiarDescuento(${p.id})">Guardar descuento</button>
+      </div>
+      <div class="fila" style="margin-top:8px">
+        <label style="max-width:260px;margin:0">${p.foto ? 'Cambiar foto' : 'Agregar foto'}<input type="file" accept="image/*" onchange="cambiarFoto(${p.id}, this)"></label>
+        ${p.foto ? `<button class="btn peq gris" onclick="cambiarFoto(${p.id}, null)">Quitar foto</button>` : ''}
+        <button class="btn peq gris" onclick="eliminarProducto(${p.id})">Eliminar producto</button>
+      </div>
+    </div>`).join('') : vacio('Aún no has creado productos.');
+}
+
+const cambiarFoto = T(async (id, input) => {
+  const foto = input ? await leerImagen(input.files[0]) : '';
+  await api('/api/foto', {id, foto});
+  toast(foto ? 'Foto actualizada' : 'Foto eliminada', 'ok');
+  await vProductos();
+});
+
+const cambiarDescuento = T(async id => {
+  await api('/api/descuento', {id, descTipo: $('#dt' + id).value, descValor: $('#dv' + id).value});
+  toast('Descuento actualizado', 'ok');
+  await vProductos();
+});
+
+const cambiarPrecio = T(async id => {
+  await api('/api/precio', {id, precio: $('#np' + id).value});
+  toast('Precio actualizado', 'ok');
+  await vProductos();
+});
+
+const eliminarProducto = T(async id => {
+  if (!confirm('¿Eliminar este producto del menú?')) return;
+  await api('/api/producto-eliminar', {id});
+  toast('Producto eliminado', 'ok');
+  await vProductos();
+});
+
+async function vPedidosAdm(){
+  const j = await api('/api/pedidos?fecha=' + encodeURIComponent(fechaPed));
+  listaPed = j.pedidos;
+  const total = listaPed.reduce((a, p) => a + p.total, 0);
+  $('#vista').innerHTML = `<h2>Pedidos recibidos</h2>
+  <div class="tarjeta fila" style="align-items:center">
+    <label style="max-width:200px;margin:0">Fecha<input type="date" value="${fechaPed}" onchange="fechaPed=this.value;vPedidosAdm()"></label>
+    <div><small>${listaPed.length} pedido(s)</small><br><b>Vendido: ${money(total)}</b></div>
+  </div>` + (listaPed.length ? `<div class="tarjeta tabla-wrap"><table>
+    <tr><th>#</th><th>Cliente</th><th>Pago</th><th class="der">Total</th><th class="der">Costo</th><th class="der">Ganancia</th><th></th></tr>
+    ${listaPed.map((p, i) => `<tr><td>${p.numero}</td><td>${esc(p.cliente)}</td><td>${p.metodo === 'TARJETA' ? 'Tarjeta' : 'Efectivo'}</td><td class="der">${money(p.total)}</td>
+      <td class="der">${money(p.costo)}</td><td class="der ${p.ganancia >= 0 ? 'verde' : 'rojo'}">${money(p.ganancia)}</td>
+      <td><button class="btn peq" onclick="verFactura(${i})">Factura</button></td></tr>`).join('')}
+    </table></div>` : vacio('No hay pedidos en esta fecha.'));
+}
+
+async function vGastos(){
+  const j = await api('/api/gastos?fecha=' + encodeURIComponent(fechaGas));
+  $('#vista').innerHTML = `<h2>Gastos</h2>
+  <div class="tarjeta"><h3>Registrar gasto de hoy</h3>
+    <form onsubmit="event.preventDefault();registrarGasto()">
+      <div class="fila">
+        <label>¿En qué gastaste?<input id="g-desc" required maxlength="100" placeholder="Gas, transporte, empaques..."></label>
+        <label>Valor<input id="g-valor" type="number" min="0" step="any" required></label>
+      </div>
+      <button class="btn" type="submit">Guardar gasto</button>
+    </form></div>
+  <div class="tarjeta">
+    <div class="fila" style="align-items:center;margin-bottom:10px">
+      <label style="max-width:200px;margin:0">Ver gastos del día<input type="date" value="${fechaGas}" onchange="fechaGas=this.value;vGastos()"></label>
+      <div><b>Total: ${money(j.total)}</b></div>
+    </div>` + (j.gastos.length ? `<div class="tabla-wrap"><table><tr><th>Descripción</th><th class="der">Valor</th></tr>
+      ${j.gastos.map(g => `<tr><td>${esc(g.descripcion)}</td><td class="der">${money(g.valor)}</td></tr>`).join('')}</table></div>`
+      : vacio('No hay gastos en esta fecha.')) + `</div>`;
+}
+
+const registrarGasto = T(async () => {
+  await api('/api/gasto', {descripcion: $('#g-desc').value, valor: $('#g-valor').value});
+  toast('Gasto registrado', 'ok');
+  fechaGas = hoy();
+  await vGastos();
+});
+
+async function vFinanzas(){
+  const c = await api('/api/cierre?fecha=' + encodeURIComponent(fechaFin));
+  $('#vista').innerHTML = `<h2>Cierre del día</h2>
+  <div class="tarjeta fila" style="align-items:center">
+    <label style="max-width:200px;margin:0">Fecha<input type="date" value="${fechaFin}" onchange="fechaFin=this.value;vFinanzas()"></label>
+    <div><small>${c.pedidos} pedido(s) en este día</small></div>
+  </div>
+  <div class="cifras">
+    <div class="cifra"><small>Ventas totales</small><b>${money(c.ventas)}</b></div>
+    <div class="cifra"><small>Costo de ingredientes usados</small><b>${money(c.costoVentas)}</b></div>
+    <div class="cifra"><small>Otros gastos</small><b>${money(c.gastos)}</b></div>
+    <div class="cifra"><small>Reservar para reinvertir</small><b>${money(c.reinvertir)}</b></div>
+    <div class="cifra grande"><small>Ganancia real del día</small><b class="${c.ganancia >= 0 ? 'verde' : 'rojo'}">${money(c.ganancia)}</b></div>
+  </div>
+  <p style="color:#777;font-size:14px;margin-top:14px">Ganancia real = ventas − costo de ingredientes − otros gastos.
+  Reservar para reinvertir = lo que cuesta volver a comprar los ingredientes que se gastaron.</p>`;
+}
+
+async function servidorJava(){
+  try {
+    const r = await fetch('/api/ping');
+    return (r.headers.get('content-type') || '').includes('application/json');
+  } catch(e) { return false; }
+}
+
+function vistaSinServidor(){
+  cabecera();
+  $('#app').innerHTML = `<section class="login"><div class="tarjeta">
+    <h2 style="margin-top:0">Falta conectar con el programa</h2>
+    <p>Esta página se abrió directamente como archivo, por eso no puede iniciar sesión. Haz esto:</p>
+    <ol style="line-height:1.7;padding-left:20px">
+      <li>En IntelliJ, ejecuta <b>Main</b> (triángulo verde).</li>
+      <li>Abre la dirección <b>http://localhost:8080</b> en el navegador (la consola de IntelliJ también la muestra).</li>
+    </ol>
+    <a class="btn grande" style="display:block;text-align:center;text-decoration:none" href="http://localhost:8080/">Abrir la aplicación</a>
+    <p class="pista">No abras la página con doble clic ni con "Open in Browser" de IntelliJ.</p>
+  </div></section>`;
+}
+
+(async function iniciar(){
+  if (!(await servidorJava())){ vistaSinServidor(); return; }
+  if (!sesion){ vistaLogin(); return; }
+  try {
+    const j = await api('/api/yo');
+    sesion.nombre = j.nombre; sesion.usuario = j.usuario; sesion.tipo = j.tipo;
+    entrar();
+  } catch(e) {
+    sesion = null; guardarSesion(); vistaLogin();
+  }
+})();
+</script>
+</body>
+</html>
